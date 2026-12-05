@@ -148,11 +148,15 @@ async function fund(transactionCount) {
 }
 
 const cases = [
-  {name: 'baseline', counts: {A:10, B:9, C:8, AB:5, AC:4, BC:3}, triple: [0,3], union: [15,18]},
-  {name: 'revised', counts: {A:10, B:9, C:8, AB:5, AC:6, BC:5}, triple: [3,5], union: [14,16]},
+  {name: 'baseline', step: 'baseline', commit: proof.source_commit,
+    counts: {A:10, B:9, C:8, AB:5, AC:4, BC:3}, triple: [0,3], union: [15,18]},
+  {name: 'revised', step: 'revised-clarified', commit: proof.revised_commit ?? process.env.REVISED_COMMIT,
+    counts: {A:10, B:9, C:8, AB:5, AC:6, BC:5}, triple: [3,5], union: [14,16]},
 ];
+assert.match(cases[1].commit ?? '', /^[a-f0-9]{40}$/, 'Set REVISED_COMMIT to the published fixture revision');
+proof.revised_commit = cases[1].commit;
 const completedSteps = new Set(proof.transactions.map(entry => entry.step));
-const pending = ['deploy', ...cases.map(test => test.name)].filter(step => !completedSteps.has(step));
+const pending = ['deploy', ...cases.map(test => test.step)].filter(step => !completedSteps.has(step));
 const account = verifyOnly || !pending.length ? null : await fund(pending.length);
 proof.address = (await transaction('deploy', account, 'deploy', [])).address;
 proof.source = await source(proof.address);
@@ -172,9 +176,9 @@ function checkWitness(cells, counts, population, mask, total) {
 for (const test of cases) {
   const body = fs.readFileSync('fixtures/' + test.name + '.json');
   const population = JSON.parse(body).population;
-  const coordinate = 'mahdiaqal/cohort-overlap-bounds/' + proof.source_commit + '/fixtures/' + test.name + '.json';
+  const coordinate = 'mahdiaqal/cohort-overlap-bounds/' + test.commit + '/fixtures/' + test.name + '.json';
   const commitment = sha(body);
-  assert.equal((await transaction(test.name, account, 'index_report', [coordinate, commitment])).result, commitment);
+  assert.equal((await transaction(test.step, account, 'index_report', [coordinate, commitment])).result, commitment);
   const {model, ...evidence} = await read(proof.address, 'get_report', [commitment]);
   proof.reports[test.name] = {model, evidence};
   save();
