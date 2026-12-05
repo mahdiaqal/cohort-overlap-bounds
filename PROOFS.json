@@ -1,0 +1,283 @@
+{
+  "network": "StudioNet",
+  "source_commit": "bf591b3c12c04d18beb3707f27de96346805507f",
+  "transactions": [
+    {
+      "step": "deploy",
+      "signer": "0x94F60ec3aBA0e68d380802B6BD290a0c21E0c57A",
+      "nonce": "0x0",
+      "functionName": "deploy",
+      "args": [],
+      "fee_wei": "78852000002588",
+      "raw_send_started": true,
+      "hash": "0x8c13ec4bca0229044f1960910d16160b9dcd8012d16d556189ffcaa755c3692f",
+      "receipt": {
+        "hash": "0x8c13ec4bca0229044f1960910d16160b9dcd8012d16d556189ffcaa755c3692f",
+        "address": "0xB16D0F52E6fBC7A4F75E543F0521B70f9DdA1453",
+        "status": "FINALIZED",
+        "execution": "SUCCESS",
+        "consensus": "MAJORITY_AGREE",
+        "leader_only": false,
+        "initial_validators": 5,
+        "agree_votes": 3,
+        "validator_execution_seen": true
+      }
+    },
+    {
+      "step": "baseline",
+      "signer": "0x94F60ec3aBA0e68d380802B6BD290a0c21E0c57A",
+      "nonce": "0x1",
+      "functionName": "index_report",
+      "args": [
+        "mahdiaqal/cohort-overlap-bounds/bf591b3c12c04d18beb3707f27de96346805507f/fixtures/baseline.json",
+        "122b30460c359bfda12987d03f871f43802fc42b602c6460ab95412b19ec66c3"
+      ],
+      "fee_wei": "78852000002588",
+      "raw_send_started": true,
+      "hash": "0x82d615281431c2a70f42304cb646b433dc6d8fe6740f870b1fb41a6c059f0418",
+      "receipt": {
+        "hash": "0x82d615281431c2a70f42304cb646b433dc6d8fe6740f870b1fb41a6c059f0418",
+        "address": "0xB16D0F52E6fBC7A4F75E543F0521B70f9DdA1453",
+        "status": "FINALIZED",
+        "execution": "SUCCESS",
+        "consensus": "MAJORITY_AGREE",
+        "leader_only": false,
+        "initial_validators": 5,
+        "agree_votes": 3,
+        "validator_execution_seen": true
+      }
+    },
+    {
+      "step": "revised-clarified",
+      "signer": "0xc44D3F4AA4dD19E4Aa89a34ad16C7B8b278cA3Eb",
+      "nonce": "0x0",
+      "functionName": "index_report",
+      "args": [
+        "mahdiaqal/cohort-overlap-bounds/dd31647339b4603283706ff9cfeb9989ae51cd9e/fixtures/revised.json",
+        "63f464f7822b8954f578063fb5315fdddc4b405cf07e9d1f4e641943c9b92998"
+      ],
+      "fee_wei": "78852000002588",
+      "raw_send_started": true,
+      "hash": "0x3d4e948583914c1937cd9a56cb65b1e0db2ac7d0bee08fd6d96e6d35f56e4a4e",
+      "receipt": {
+        "hash": "0x3d4e948583914c1937cd9a56cb65b1e0db2ac7d0bee08fd6d96e6d35f56e4a4e",
+        "address": "0xB16D0F52E6fBC7A4F75E543F0521B70f9DdA1453",
+        "status": "FINALIZED",
+        "execution": "SUCCESS",
+        "consensus": "MAJORITY_AGREE",
+        "leader_only": false,
+        "initial_validators": 5,
+        "agree_votes": 3,
+        "validator_execution_seen": true
+      }
+    }
+  ],
+  "reports": {
+    "baseline": {
+      "model": {
+        "constants": [
+          5,
+          1,
+          1,
+          3,
+          1,
+          4,
+          5,
+          0
+        ],
+        "status": "READY",
+        "triple_max": 3,
+        "triple_min": 0
+      },
+      "evidence": {
+        "counts": {
+          "A": 10,
+          "AB": 5,
+          "AC": 4,
+          "B": 9,
+          "BC": 3,
+          "C": 8
+        },
+        "population": 20,
+        "sha256": "122b30460c359bfda12987d03f871f43802fc42b602c6460ab95412b19ec66c3",
+        "text": "{\n  \"population\": 20,\n  \"report\": \"These are the final counts for the same panel of twenty participants. Ten belong to A, nine to B, and eight to C. Exactly five belong to both A and B, four to both A and C, and three to both B and C. Each pair count includes participants who may also belong to the third cohort.\"\n}\n",
+        "url": "https://raw.githubusercontent.com/mahdiaqal/cohort-overlap-bounds/bf591b3c12c04d18beb3707f27de96346805507f/fixtures/baseline.json"
+      },
+      "triple": {
+        "maximum": 3,
+        "maximum_cells": [
+          2,
+          4,
+          4,
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        "minimum": 0,
+        "minimum_cells": [
+          5,
+          1,
+          1,
+          3,
+          1,
+          4,
+          5,
+          0
+        ],
+        "status": "READY"
+      },
+      "union": {
+        "maximum": 18,
+        "maximum_cells": [
+          2,
+          4,
+          4,
+          0,
+          4,
+          1,
+          2,
+          3
+        ],
+        "minimum": 15,
+        "minimum_cells": [
+          5,
+          1,
+          1,
+          3,
+          1,
+          4,
+          5,
+          0
+        ],
+        "status": "READY"
+      }
+    },
+    "revised": {
+      "model": {
+        "constants": [
+          9,
+          -3,
+          -1,
+          5,
+          -1,
+          6,
+          5,
+          0
+        ],
+        "status": "READY",
+        "triple_max": 5,
+        "triple_min": 3
+      },
+      "evidence": {
+        "counts": {
+          "A": 10,
+          "AB": 5,
+          "AC": 6,
+          "B": 9,
+          "BC": 5,
+          "C": 8
+        },
+        "population": 20,
+        "sha256": "63f464f7822b8954f578063fb5315fdddc4b405cf07e9d1f4e641943c9b92998",
+        "text": "{\n  \"population\": 20,\n  \"report\": \"Final report for a panel of 20 participants. Cohort A has 10 people, B has 9, and C has 8. The overlap of A and B is 5 people. The overlap of A and C is 6 people. The overlap of B and C is 5 people. Each pair includes people who also belong to the third cohort.\\n\\nArchived note, superseded by the final report above. An old draft listed A and C as 4 and B and C as 3.\"\n}\n",
+        "url": "https://raw.githubusercontent.com/mahdiaqal/cohort-overlap-bounds/dd31647339b4603283706ff9cfeb9989ae51cd9e/fixtures/revised.json"
+      },
+      "triple": {
+        "maximum": 5,
+        "maximum_cells": [
+          4,
+          2,
+          4,
+          0,
+          4,
+          1,
+          0,
+          5
+        ],
+        "minimum": 3,
+        "minimum_cells": [
+          6,
+          0,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ],
+        "status": "READY"
+      },
+      "union": {
+        "maximum": 16,
+        "maximum_cells": [
+          4,
+          2,
+          4,
+          0,
+          4,
+          1,
+          0,
+          5
+        ],
+        "minimum": 14,
+        "minimum_cells": [
+          6,
+          0,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ],
+        "status": "READY"
+      }
+    }
+  },
+  "test_faucets": [
+    {
+      "address": "0x94F60ec3aBA0e68d380802B6BD290a0c21E0c57A",
+      "verified_balance_wei": "10000000000000000"
+    },
+    {
+      "address": "0xc44D3F4AA4dD19E4Aa89a34ad16C7B8b278cA3Eb",
+      "verified_balance_wei": "10000000000000000"
+    }
+  ],
+  "address": "0xB16D0F52E6fBC7A4F75E543F0521B70f9DdA1453",
+  "source": {
+    "address": "0xB16D0F52E6fBC7A4F75E543F0521B70f9DdA1453",
+    "source_match": true,
+    "sha256": "3747dd81785925e68ed7e971c7d94b0d2c880149dd3c5dd8e580b9ef4f8c137e"
+  },
+  "failed_transactions": [
+    {
+      "step": "revised",
+      "signer": "0x94F60ec3aBA0e68d380802B6BD290a0c21E0c57A",
+      "nonce": "0x2",
+      "functionName": "index_report",
+      "args": [
+        "mahdiaqal/cohort-overlap-bounds/bf591b3c12c04d18beb3707f27de96346805507f/fixtures/revised.json",
+        "e0d2a8afedad2c5d345e64f1452108d042a12ef1347ac8ac132f40e471f6f96c"
+      ],
+      "fee_wei": "78852000002588",
+      "raw_send_started": true,
+      "hash": "0x3c7cb2fa1bc5fff300a3fea4152b0293068036e525496b18a168b0100a80b2a4",
+      "receipt": {
+        "hash": "0x3c7cb2fa1bc5fff300a3fea4152b0293068036e525496b18a168b0100a80b2a4",
+        "address": "0xB16D0F52E6fBC7A4F75E543F0521B70f9DdA1453",
+        "status": "FINALIZED",
+        "execution": "ERROR",
+        "consensus": "MAJORITY_DISAGREE",
+        "leader_only": false,
+        "initial_validators": 5,
+        "agree_votes": 0,
+        "validator_execution_seen": true
+      }
+    }
+  ],
+  "revised_commit": "dd31647339b4603283706ff9cfeb9989ae51cd9e",
+  "verified": true
+}
